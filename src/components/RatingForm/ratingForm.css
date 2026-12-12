@@ -1,0 +1,60 @@
+.rating-form__field {
+  border: 0;
+}
+
+.rating-form__options {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rating-form__input:checked + .rating-form__label {
+  color: var(--fc-inverse);
+
+  background-color: var(--bg-selected);
+}
+
+.rating-form__input:focus-visible + .rating-form__label,
+.rating-form__submit:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.rating-form__label {
+  font-weight: var(--fw-strong);
+  color: var(--fc-primary);
+
+  cursor: pointer;
+  transition: var(--hover-transition);
+}
+.rating-form__label:hover {
+  color: var(--fc-inverse);
+  background-color: var(--bg-accent);
+}
+
+.rating-form__error {
+  margin-top: var(--space-3);
+
+  color: var(--fc-error);
+  text-align: center;
+}
+
+.rating-form__submit {
+  --focus-ring-color: var(--_white-100);
+
+  width: 100%;
+  padding: var(--space-3) var(--space-6);
+
+  text-transform: uppercase;
+  font-weight: var(--fw-strong);
+  letter-spacing: 2px;
+
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-accent);
+  transition: var(--hover-transition);
+}
+.rating-form__submit:hover {
+  background-color: var(--bg-accent-hover);
+}

@@ -1,0 +1,20 @@
+.thankyou-card {
+  text-align: center;
+
+  align-items: center;
+}
+.rating-thankyou:not(.rating-thankyou--submitted) .thankyou-card,
+.rating-thankyou--submitted .rating-card {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thankyou-card__badge {
+  padding: var(--space-1) var(--space-3);
+
+  color: var(--fc-accent);
+
+  background-color: var(--bg-surface-subtle);
+  border-radius: var(--radius-full);
+}

@@ -1,0 +1,53 @@
+.rating-thankyou {
+  max-width: 25.75rem;
+  padding: var(--space-8) var(--space-6);
+
+  background-color: var(--bg-card);
+  border-radius: var(--radius-card);
+
+  display: grid;
+}
+
+.rating-card,
+.thankyou-card {
+  grid-area: 1 / 1;
+  justify-content: center;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.rating-card,
+.rating-form,
+.thankyou-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.rating-card__icon,
+.rating-form__label {
+  width: clamp(var(--space-10), 2.023rem + 2.036vw, var(--space-12));
+  aspect-ratio: 1;
+
+  background-color: var(--bg-surface-subtle);
+  border-radius: var(--radius-pill);
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rating-card__title,
+.thankyou-card__title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-strong);
+
+  color: var(--fc-primary);
+}
+
+.rating-card__description,
+.thankyou-card__description {
+  margin-top: var(--space-2);
+}

@@ -1,5 +1,7 @@
 import thankyouIllustration from "../../assets/images/illustration-thank-you.svg";
 
+import "./thankyouCard.css";
+
 interface ThankyouCardProps {
   isFormSubmitted: boolean;
   selectedOption: string;
@@ -17,19 +19,12 @@ const ThankyouCard = ({
 
       <p className="thankyou-card__badge">
         You selected{" "}
-        <span className="thankyou-card__selected-rating" data-selected-rating>
-          {selectedOption}
-        </span>{" "}
+        <span className="thankyou-card__selected-rating">{selectedOption}</span>{" "}
         out of 5
       </p>
 
       <div>
-        <h2
-          className="thankyou-card__title"
-          data-thankyou-heading
-          tabIndex={-1}
-          ref={headingRef}
-        >
+        <h2 className="thankyou-card__title" tabIndex={-1} ref={headingRef}>
           Thank you!
         </h2>
 

@@ -36,7 +36,6 @@ function App() {
     <main>
       <div
         className={`rating-thankyou ${isFormSubmitted ? "rating-thankyou--submitted" : ""}`}
-        data-rating-container
       >
         <RatingCard
           isFormSubmitted={isFormSubmitted}

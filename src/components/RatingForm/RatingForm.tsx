@@ -1,5 +1,7 @@
 import { Fragment } from "react/jsx-runtime";
 
+import "./ratingForm.css";
+
 interface RatingFormProps {
   hasFormError: boolean;
   selectedOption: string;
@@ -18,12 +20,10 @@ const RatingForm = ({
       action=""
       className="rating-form"
       onSubmit={handleFormSubmit}
-      data-rating-form
       noValidate
     >
       <fieldset
         className={`rating-form__field`}
-        data-form-field
         aria-describedby={hasFormError ? "rating-error" : undefined}
       >
         <legend className="sr-only">Please select a rating from 1 to 5</legend>
@@ -37,7 +37,6 @@ const RatingForm = ({
                 name="rate"
                 id={`rate-${num}`}
                 className="rating-form__input sr-only"
-                data-radio-input
                 value={num}
                 onChange={handleRadioChange}
                 checked={selectedOption === `${num}`}
