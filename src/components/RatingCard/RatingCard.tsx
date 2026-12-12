@@ -2,10 +2,24 @@ import RatingForm from "../RatingForm/RatingForm";
 
 import starIcon from "../../assets/images/icon-star.svg";
 
-const RantingCard = () => {
+interface RatingCardProps {
+  isFormSubmitted: boolean;
+  hasFormError: boolean;
+  selectedOption: string;
+  handleFormSubmit: React.SubmitEventHandler<HTMLFormElement>;
+  handleRadioChange: React.ChangeEventHandler<HTMLInputElement>;
+}
+
+const RatingCard = ({
+  isFormSubmitted,
+  hasFormError,
+  selectedOption,
+  handleFormSubmit,
+  handleRadioChange,
+}: RatingCardProps) => {
   return (
-    <div className="rating-card">
-      <div className="rating-card__icon">
+    <div className="rating-card" inert={isFormSubmitted || undefined}>
+      <div className="rating-card__icon" aria-hidden="true">
         <img src={starIcon} alt="" />
       </div>
 
@@ -18,9 +32,14 @@ const RantingCard = () => {
         </p>
       </div>
 
-      <RatingForm />
+      <RatingForm
+        hasFormError={hasFormError}
+        selectedOption={selectedOption}
+        handleFormSubmit={handleFormSubmit}
+        handleRadioChange={handleRadioChange}
+      />
     </div>
   );
 };
 
-export default RantingCard;
+export default RatingCard;

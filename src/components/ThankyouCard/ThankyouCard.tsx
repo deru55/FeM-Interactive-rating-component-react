@@ -1,16 +1,25 @@
 import thankyouIllustration from "../../assets/images/illustration-thank-you.svg";
 
-const ThankyouCard = () => {
+interface ThankyouCardProps {
+  isFormSubmitted: boolean;
+  selectedOption: string;
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+}
+
+const ThankyouCard = ({
+  isFormSubmitted,
+  selectedOption,
+  headingRef,
+}: ThankyouCardProps) => {
   return (
-    <div className="thankyou-card" aria-live="polite">
+    <div className="thankyou-card" inert={!isFormSubmitted || undefined}>
       <img src={thankyouIllustration} alt="" />
 
       <p className="thankyou-card__badge">
-        You selected
-        <span
-          className="thankyou-card__selected-rating"
-          data-selected-rating
-        ></span>
+        You selected{" "}
+        <span className="thankyou-card__selected-rating" data-selected-rating>
+          {selectedOption}
+        </span>{" "}
         out of 5
       </p>
 
@@ -18,7 +27,8 @@ const ThankyouCard = () => {
         <h2
           className="thankyou-card__title"
           data-thankyou-heading
-          tabIndex="-1"
+          tabIndex={-1}
+          ref={headingRef}
         >
           Thank you!
         </h2>
